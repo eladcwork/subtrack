@@ -40,28 +40,6 @@ export default function UserManager({ users, onRefresh }: Props) {
     onRefresh();
   };
 
-  const InputRow = () => (
-    <div className="inline-form">
-      <input
-        placeholder="Full name"
-        value={name}
-        onChange={e => setName(e.target.value)}
-        onKeyDown={e => e.key === 'Enter' && save()}
-        autoFocus
-      />
-      <input
-        placeholder="Email (optional)"
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-        onKeyDown={e => e.key === 'Enter' && save()}
-      />
-      <button className="btn btn-primary btn-sm" onClick={save} disabled={saving}>
-        {saving ? '…' : 'Save'}
-      </button>
-      <button className="btn btn-ghost btn-sm" onClick={cancel}>Cancel</button>
-    </div>
-  );
-
   return (
     <div className="page">
       <div className="page-header">
@@ -73,7 +51,27 @@ export default function UserManager({ users, onRefresh }: Props) {
       </div>
 
       <div className="card">
-        {adding && <InputRow />}
+        {adding && (
+          <div className="inline-form">
+            <input
+              placeholder="Full name"
+              value={name}
+              onChange={e => setName(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && save()}
+              autoFocus
+            />
+            <input
+              placeholder="Email (optional)"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && save()}
+            />
+            <button className="btn btn-primary btn-sm" onClick={save} disabled={saving}>
+              {saving ? '…' : 'Save'}
+            </button>
+            <button className="btn btn-ghost btn-sm" onClick={cancel}>Cancel</button>
+          </div>
+        )}
         <table className="table">
           <thead>
             <tr>
