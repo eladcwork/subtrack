@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3001/api/subscriptions)",
+      "Bash(curl -s http://localhost:3001/api/users)",
+      "Bash(curl -s http://localhost:5173)"
+    ]
+  }
+}
